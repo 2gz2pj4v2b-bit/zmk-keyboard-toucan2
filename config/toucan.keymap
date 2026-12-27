@@ -122,14 +122,14 @@
         base {
             display-name = "BASE";
             bindings = <
-&mt ESC TAB  &mt F1 Q  &mt F2 W  &mt F3 F  &mt F4 P  &mt F5 B  &mt F6 J  &mt F7 L  &mt F8 U  &mt F9 OUT_Y  &mt F10 NON_US_HASH  &kp BSPC  &kp LALT  &HML LEFT_CONTROL A  &HML LEFT_ALT R  &HMR LEFT_GUI S  &HMRShiftL LEFT_SHIFT T  &kp G  &kp M  &HMRShiftR RIGHT_SHIFT N  &HMR RIGHT_GUI E  &HMR RIGHT_ALT I  &kp O  &kp LEFT_BRACKET  &none  &kp OUT_Z  &kp X  &kp C  &kp D  &kp V  &kp K  &kp H  &kp COMMA  &kp DOT  &kp OUT_OE  &kp OUT_AE  &kp LEFT_GUI  &mo 3  &mt ENTER SPACE  &kp ENTER  &mo 4  &kp RALT
+&mt ESC TAB  &mt F1 Q  &mt F2 W  &mt F3 F  &mt F4 P  &mt F5 B  &mt F6 J  &mt F7 L  &mt F8 U  &mt F9 OUT_Y  &mt F10 MINUS  &kp BSPC  &kp LALT  &HML LEFT_CONTROL A  &HML LEFT_ALT R  &HMR LEFT_GUI S  &HMRShiftL LEFT_SHIFT T  &kp G  &kp M  &HMRShiftR RIGHT_SHIFT N  &HMR RIGHT_GUI E  &HMR RIGHT_ALT I  &kp O  &kp LEFT_BRACKET  &none  &kp OUT_Z  &kp X  &kp C  &kp D  &kp V  &kp K  &kp H  &kp COMMA  &kp DOT  &kp OUT_OE  &kp OUT_AE  &kp LEFT_GUI  &mo 3  &mt ENTER SPACE  &kp ENTER  &mo 4  &kp RALT
             >;
         };
 
         RhinoLayer {
             display-name = "RHI";
             bindings = <
-&kp ESC  &kp LS(LC(LA(LG(RA(L)))))  &kp LS(LC(LA(LG(W))))  &kp LS(LC(LA(LG(E))))  &kp LS(LC(LA(LG(R))))  &kp LS(LC(LA(LG(T))))  &trans  &trans  &trans  &trans  &trans  &trans  &kp LALT  &kp LS(LC(LA(LG(A))))  &kp LS(LC(LA(LG(S))))  &kp LS(LC(LA(LG(D))))  &kp LS(LC(LA(LG(F))))  &kp LS(LC(LA(LG(G))))  &trans  &trans  &trans  &trans  &trans  &trans  &kp LSHFT  &kp LG(Z)  &kp LS(LC(LA(LG(X))))  &kp LS(LC(LA(LG(C))))  &kp LS(LC(LA(LG(V))))  &kp LS(LC(LA(LG(B))))  &trans  &trans  &trans  &trans  &trans  &trans  &kp LGUI  &mo 3  &kp SPACE  &trans  &trans  &trans
+&trans  &kp LS(LC(LA(LG(RA(L)))))  &kp LS(LC(LA(LG(W))))  &kp LS(LC(LA(LG(E))))  &kp LS(LC(LA(LG(R))))  &kp LS(LC(LA(LG(T))))  &kp LS(LC(LA(LG(J))))  &kp LS(LC(LA(LG(Y))))  &trans  &trans  &trans  &trans  &kp LS(LC(LA(LG(U))))  &kp LS(LC(LA(LG(A))))  &HMR LEFT_ALT LS(LC(LA(LG(S))))  &HMR LEFT_GUI LS(LC(LA(LG(D))))  &HMR LEFT_SHIFT LS(LC(LA(LG(F))))  &kp LS(LC(LA(LG(G))))  &kp LS(LC(LA(LG(O))))  &kp LS(LC(LA(LG(N))))  &trans  &trans  &trans  &trans  &kp LS(LC(LA(LG(M))))  &kp LS(LC(LA(LG(Z))))  &kp LS(LC(LA(LG(X))))  &kp LS(LC(LA(LG(C))))  &kp LS(LC(LA(LG(V))))  &kp LS(LC(LA(LG(B))))  &kp LS(LC(LA(LG(K))))  &kp LS(LC(LA(LG(H))))  &trans  &trans  &trans  &trans  &kp LGUI  &mo 3  &kp SPACE  &trans  &trans  &trans
             >;
         };
 
@@ -143,14 +143,14 @@
         num {
             display-name = "num";
             bindings = <
-&kp TAB  &kp LS(LG(N5))  &kp N7  &kp N8  &kp N9  &kp FSLH  &kp C_BRI_DEC  &kp C_BRI_INC  &kp K_MUTE  &kp C_VOL_DN  &kp C_VOLUME_UP  &kp BSPC  &studio_unlock  &kp LS(LG(NUMBER_4))  &kp NUMBER_4  &kp N5  &kp N6  &mt KP_COMMA KP_DOT  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &bt BT_SEL 0  &bt BT_SEL 1  &kp LSHFT  &kp LS(LG(NUMBER_3))  &kp N1  &kp N2  &kp N3  &kp N0  &kp LS(LA(LG(LEFT_ARROW)))  &kp LS(LA(LG(DOWN_ARROW)))  &kp LS(LA(LG(UP_ARROW)))  &kp LS(LA(LG(RIGHT_ARROW)))  &bt BT_SEL 2  &bt BT_SEL 3  &kp LGUI  &trans  &kp SPACE  &kp RET  &trans  &kp RALT
+&kp TAB  &kp LS(LG(N5))  &kp N7  &kp N8  &kp N9  &kp FSLH  &kp C_BRI_DEC  &kp C_BRI_INC  &kp K_MUTE  &kp C_VOL_DN  &kp C_VOLUME_UP  &kp BSPC  &studio_unlock  &kp LS(LG(NUMBER_4))  &kp NUMBER_4  &kp N5  &kp N6  &kp DOT  &kp LEFT  &HMRShiftR RIGHT_SHIFT DOWN  &kp UP  &HMR RIGHT_ALT RIGHT  &bt BT_SEL 0  &bt BT_SEL 1  &kp LSHFT  &kp LS(LG(NUMBER_3))  &kp N1  &kp N2  &kp N3  &kp N0  &kp LS(LA(LG(LEFT_ARROW)))  &kp LS(LA(LG(DOWN_ARROW)))  &kp LS(LA(LG(UP_ARROW)))  &kp LS(LA(LG(RIGHT_ARROW)))  &bt BT_SEL 2  &bt BT_SEL 3  &kp LGUI  &trans  &kp SPACE  &kp RET  &trans  &kp RALT
             >;
         };
 
         sym {
             display-name = "SYM";
             bindings = <
-&kp TAB  &kp EXCL  &kp AT  &kp HASH  &kp DLLR  &kp PRCNT  &kp CARET  &kp AMPS  &kp KP_MULTIPLY  &kp LPAR  &kp RPAR  &kp BSPC  &kp LCTRL  &trans  &trans  &trans  &trans  &trans  &kp MINUS  &kp EQUAL  &kp LBKT  &kp RBKT  &kp BSLH  &kp GRAVE  &kp LSHFT  &trans  &trans  &trans  &trans  &trans  &kp UNDER  &kp PLUS  &kp LBRC  &kp RBRC  &kp PIPE  &kp TILDE  &kp LGUI  &trans  &kp SPACE  &kp RET  &trans  &kp RALT
+&kp TAB  &kp EXCL  &kp AT  &kp HASH  &kp DLLR  &kp PRCNT  &kp CARET  &kp AMPS  &kp KP_MULTIPLY  &kp LS(NON_US_HASH)  &kp RPAR  &kp BSPC  &kp LCTRL  &trans  &trans  &trans  &trans  &trans  &kp N1  &kp EQUAL  &kp LBKT  &kp RBKT  &kp BSLH  &kp GRAVE  &kp LSHFT  &trans  &trans  &trans  &trans  &trans  &kp NON_US_HASH  &kp PLUS  &kp LBRC  &kp RBRC  &kp PIPE  &kp TILDE  &kp LGUI  &trans  &kp SPACE  &kp RET  &trans  &kp RALT
             >;
         };
 
