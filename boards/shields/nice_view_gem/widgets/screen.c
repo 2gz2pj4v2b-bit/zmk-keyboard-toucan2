@@ -27,6 +27,12 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #include "profile_arc.h"
 #include "output_arc.h"
 #include "chart.h"
+#elif defined(CONFIG_TOUCAN_STATUS_SCREEN) && CONFIG_TOUCAN_STATUS_SCREEN == 3
+#include "battery_arc.h"
+#include "battery_arc_peripheral.h"
+#include "output_arc.h"
+#include "chart.h"
+#include "instrument.h"
 #else
 #include "battery.h"
 #include "battery_peripheral.h"
@@ -36,7 +42,7 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
 #if defined(CONFIG_TOUCAN_STATUS_SCREEN) && CONFIG_TOUCAN_STATUS_SCREEN == 1
 #include "layer_logo.h"
-#elif defined(CONFIG_TOUCAN_STATUS_SCREEN) && CONFIG_TOUCAN_STATUS_SCREEN == 2
+#elif defined(CONFIG_TOUCAN_STATUS_SCREEN) && CONFIG_TOUCAN_STATUS_SCREEN >= 2
 #include "layer_arc.h"
 #else
 #include "layer.h"
@@ -57,6 +63,14 @@ static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&widgets);
 
 static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_state *state) {
     lv_obj_t *canvas = lv_obj_get_child(widget, 0);
+
+#if defined(CONFIG_TOUCAN_STATUS_SCREEN) && CONFIG_TOUCAN_STATUS_SCREEN == 3
+    if (is_sleep_screen_active()) {
+        draw_instrument_sleep(canvas);
+    } else {
+        draw_instrument(canvas, state);
+    }
+#else
     fill_background(canvas);
 
     if (is_sleep_screen_active()) {
@@ -73,6 +87,7 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
     draw_profile_status(canvas, state);
     draw_battery_status(canvas, state);
     draw_battery_peripheral_status(canvas, state);
+#endif
 }
 
 /**
@@ -120,7 +135,7 @@ static void set_battery_peripheral_status(struct zmk_widget_screen *widget,
     widget->state.charging_p = state.usb_present;
 #endif /* IS_ENABLED(CONFIG_USB_DEVICE_STACK) */
 
-    uint8_t level;
+    uint8_t level = 0;
     zmk_split_central_get_peripheral_battery_level(0, &level);
 
     widget->state.battery_p = level;
@@ -255,7 +270,7 @@ static int display_activity_event_handler(const zmk_event_t *eh) {
 ZMK_LISTENER(nice_view_gem_display, display_activity_event_handler);
 ZMK_SUBSCRIPTION(nice_view_gem_display, zmk_activity_state_changed);
 
-#if defined(CONFIG_TOUCAN_STATUS_SCREEN) && CONFIG_TOUCAN_STATUS_SCREEN == 2
+#if defined(CONFIG_TOUCAN_STATUS_SCREEN) && CONFIG_TOUCAN_STATUS_SCREEN >= 2
 /**
  * WPM status
  */
@@ -301,7 +316,7 @@ int zmk_widget_screen_init(struct zmk_widget_screen *widget, lv_obj_t *parent) {
     widget_layer_status_init();
     widget_output_status_init();
 
-    #if defined(CONFIG_TOUCAN_STATUS_SCREEN) && CONFIG_TOUCAN_STATUS_SCREEN == 2
+    #if defined(CONFIG_TOUCAN_STATUS_SCREEN) && CONFIG_TOUCAN_STATUS_SCREEN >= 2
     widget_chart_status_init();
     #endif
 
