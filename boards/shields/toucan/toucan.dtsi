@@ -148,13 +148,13 @@ bindings = <
         compatible = "zmk,input-listener";
         status = "disabled";
         device = <&trackpad_split>;
-        input-processors = <&unpack_xy>, <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 90>, <&zip_zoom_mapper>, <&swipe_button_mapper>;
+        input-processors = <&unpack_xy>, <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 60>, <&zip_zoom_mapper>, <&swipe_button_mapper>;
         scroller {
             layers = <3 4>; // num and SYM, same numbers as in config/toucan.keymap
             input-processors = <
                 &unpack_xy
                 &zip_xy_to_scroll_mapper
-                &zip_scroll_scaler 1 90
+                &zip_scroll_scaler 1 60
                 &zip_scroll_transform INPUT_TRANSFORM_X_INVERT
             >;
         };
