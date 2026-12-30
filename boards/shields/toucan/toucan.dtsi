@@ -97,6 +97,12 @@
 
 / {
     input_processors {
+        // Has to be the first processor in every list below, see CONFIG_INPUT_TPS43_PACK_XY
+        unpack_xy: unpack_xy {
+            compatible = "toucan,input-processor-unpack-xy";
+            #input-processor-cells = <0>;
+        };
+
         zip_zoom_mapper: zip_zoom_mapper {
             compatible = "zmk,input-processor-zoom";
             #input-processor-cells = <0>;
@@ -108,14 +114,6 @@
             bindings = <&kp LG(MINUS)>, <&kp LG(EQUAL)>;
 #endif
             track-remainders;
-        };
-
-        is_touching_processor:is_touching_processor {
-            compatible = "zmk,input-processor-behaviors";
-            #input-processor-cells = <0>;
-
-            codes = <INPUT_BTN_TOUCH>;      // watch for the 'touch' pseudo button
-            bindings  = <&mo 4>;            // Activate Layer 4 while held &mo 4
         };
 
         swipe_button_mapper: swipe_button_mapper {
@@ -150,12 +148,13 @@ bindings = <
         compatible = "zmk,input-listener";
         status = "disabled";
         device = <&trackpad_split>;
-        input-processors = <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
+        input-processors = <&unpack_xy>, <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 90>, <&zip_zoom_mapper>, <&swipe_button_mapper>;
         scroller {
-            layers = <1 2>;
+            layers = <3 4>; // num and SYM, same numbers as in config/toucan.keymap
             input-processors = <
+                &unpack_xy
                 &zip_xy_to_scroll_mapper
-                &zip_scroll_scaler 1 20
+                &zip_scroll_scaler 1 90
                 &zip_scroll_transform INPUT_TRANSFORM_X_INVERT
             >;
         };

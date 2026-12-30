@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+
+description: Turns packed INPUT_REL_Z messages of the trackpad back into INPUT_REL_X and INPUT_REL_Y
+
+compatible: "toucan,input-processor-unpack-xy"
+
+include: ip_zero_param.yaml
